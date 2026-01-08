@@ -1,0 +1,31 @@
+Test Case;Test Case Title;Summary;Preconditions;#;Step actions;Expected Results
+TC-001;User login (valid);Успішний вхід user;Є user в Auth і users/{uid} role=user;1;Login with valid email+password;Opens GymBookingHome
+TC-002;Admin login (valid);Успішний вхід admin;Є admin в Auth і users/{uid} role=admin;1;Login with valid email+password;Opens AdminGymListScreen
+TC-003;Login invalid email format;Валідація email;LoginScreen відкрито;1;Enter invalid email and tap Login;SnackBar incorrect email; stay on LoginScreen
+TC-004;Login empty password;Валідація пароля;LoginScreen відкрито;1;Enter email; leave password empty; tap Login;SnackBar password empty; no login
+TC-005;Login wrong password;Обробка wrong-password;Email існує в Auth;1;Enter correct email + wrong password;SnackBar wrong password
+TC-006;Login user not found;Обробка user-not-found;LoginScreen відкрито;1;Enter not-registered email + any password;SnackBar user not found
+TC-007;Register success (RegisterScreen);Створення user+doc users;Email не зареєстрований;1;Fill fields (name+surname+email+pwd>=8) and register;User created; users doc created role=user; navigates to Login
+TC-008;Register short password;Валідація pwd length;RegisterScreen відкрито;1;Enter pwd<8 and register;SnackBar pwd min 8; no user created
+TC-009;Register missing name/surname;Валідація ПІБ;RegisterScreen відкрито;1;Leave first/last empty and register;SnackBar enter name+surname; no user created
+TC-010;AuthWrapper missing users doc;Розлогін при відсутньому users doc;User logged in but users/{uid} missing;1;Restart app;Auto signOut; opens LoginScreen
+TC-011;Logout (user);Вихід з акаунта;GymBookingHome відкрито;1;Tap logout icon;User signed out; opens LoginScreen
+TC-012;Logout (admin);Вихід адміна;AdminGymListScreen відкрито;1;Tap logout icon;Admin signed out; opens LoginScreen
+TC-013;Gyms list empty;Порожній список залів;gyms collection empty;1;Open GymBookingHome;Shows 'Немає доступних залів'
+TC-014;Gym card no image;Відображення без фото;Є gym with imageUrls=[];1;Open GymBookingHome;Shows placeholder text/icon; no crash
+TC-015;Open gym details;Навігація на деталі;Є хоча б 1 зал;1;Tap 'Деталі' on gym card;Opens GymDetailsScreen with correct data
+TC-016;Gym details gallery empty;Поведінка без фото в PageView;Gym imageUrls=[];1;Open GymDetailsScreen;Screen works; no crash (note UX if empty block)
+TC-017;Go to booking screen;Навігація на бронювання;On GymDetailsScreen;1;Tap 'Забронювати';Opens BookingScreen
+TC-018;Booking validation empty fields;Обов’язкові phone/email;On BookingScreen;1;Tap Confirm with empty phone+email;SnackBar required info; no booking saved
+TC-019;Booking invalid email;Валідація email;On BookingScreen;1;Enter invalid email + valid phone; Confirm;SnackBar invalid email; no booking saved
+TC-020;Booking invalid phone;Валідація телефону;On BookingScreen;1;Enter valid email + invalid phone; Confirm;SnackBar invalid phone; no booking saved
+TC-021;Pick past time today;Заборона минулого часу;On BookingScreen date=today;1;Pick time earlier than now;SnackBar cannot pick past time; time not set
+TC-022;Create booking success;Happy-path бронювання;No conflicts for selected slot;1;Set future date/time + valid contact; Confirm;Booking saved; confirmation dialog shown
+TC-023;Booking conflict same start;Конфлікт часу;Existing booking at same start;1;Try book same start time;SnackBar time already booked; no new booking
+TC-024;Booking conflict overlap;Перекриття 2 год;Existing booking 10:00-12:00;1;Try book 11:00;Conflict shown; no new booking
+TC-025;Booking border end allowed;Грань 2 год;Existing booking 10:00-12:00;1;Try book 12:00;Allowed (no overlap) and booking saved
+TC-026;View schedule (user);Перегляд бронювань залу;Є bookings for gym;1;Tap 'Переглянути заброньований час';Opens schedule and lists bookings sorted by dateTime
+TC-027;Schedule empty;Порожній розклад;No bookings for gym;1;Open schedule for gym;Shows 'Немає бронювань для цього залу.'
+TC-028;Admin list gyms stream;Перевірка завантаження адмін-списку;Logged in as admin;1;Open AdminGymListScreen;Shows gyms stream; no errors
+TC-029;Admin delete booking;Видалення бронювання адміном;Admin on GymBookingsScreen with bookings;1;Tap delete on a booking;Booking removed; snackbar 'Бронювання видалено'
+TC-030;Admin delete gym;Видалення залу;Admin on AdminGymListScreen;1;Tap delete gym;Gym doc deleted; snackbar 'Зал видалено успішно'
